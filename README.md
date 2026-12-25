@@ -15,6 +15,8 @@ python -m http.server 8140 --directory dist
 `build.js` writes the site to `dist/`. `check.js` fails on broken links, missing files, photos without alt text or size, and photos that are not WebP.
 If the site will not sit at the root of a domain, set `BASE`, for example `BASE=/preview/`, for both commands.
 
+Every push to `main` builds, checks and publishes the preview at https://jake-sampan.github.io/New-Voyager/.
+
 ## Where things are
 
 - `src/content.js`: all copy, places, rates and questions
