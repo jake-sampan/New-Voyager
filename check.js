@@ -7,7 +7,7 @@ for (const [f, h] of Object.entries(html)) {
   const ids = [...h.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
   ids.filter((x, i) => ids.indexOf(x) !== i).forEach(x => say(`duplicate id ${x}`));
   for (const [t] of h.matchAll(/<img\b[^>]*>/g)) { if (!/\salt="/.test(t)) say(`no alt: ${t}`); if (!/\swidth="\d/.test(t)) say(`no size: ${t}`); }
-  const refs = [...h.matchAll(/\s(?:href|src|poster|data-src|data-src-s|content)="([^"]*)"/g)].map(m => m[1]).concat([...h.matchAll(/srcset="([^"]+)"/g)].flatMap(m => m[1].split(',').map(s => s.trim().split(' ')[0])));
+  const refs = [...h.matchAll(/\s(?:href|src|poster|data-src|data-src-s|data-clip|content)="([^"]*)"/g)].map(m => m[1]).concat([...h.matchAll(/srcset="([^"]+)"/g)].flatMap(m => m[1].split(',').map(s => s.trim().split(' ')[0])));
   [...h.matchAll(/data-(?:img|zoom)="([^"]+)"/g)].forEach(m => refs.push(`${BASE}img/${m[1]}-s.webp`, `${BASE}img/${m[1]}.webp`));
   for (const r of refs) {
     if (/\.(jpe?g|png|gif|avif)$/.test(r)) say(`not WebP: ${r}`);

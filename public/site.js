@@ -60,6 +60,20 @@ if (film && !matchMedia('(prefers-reduced-motion:reduce)').matches && !navigator
   film.onplay = film.onpause = set; b.hidden = false; b.onclick = () => film.paused ? film.play() : film.pause();
   film.play().catch(set);
 }
+const row = $('.insta-row');
+if (row && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const ul = $('ul', row), b = $('.insta-pause'), seen = new Set(); let off = false;
+  // second set makes the loop seamless; an even multiple of four cards keeps the tilts matching
+  [...ul.children].forEach(li => { const c = li.cloneNode(true); c.inert = true; ul.append(c); });
+  const sync = v => seen.has(v) && !off ? v.play().catch(() => {}) : v.pause();
+  const eye = new IntersectionObserver(es => es.forEach(e => { seen[e.isIntersecting ? 'add' : 'delete'](e.target); sync(e.target); }), { threshold: .25 });
+  const films = navigator.connection?.saveData ? [] : $$('[data-clip]', row).map(a => { const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.preload = 'none'; v.src = a.dataset.clip; v.ariaHidden = 'true'; v.onplaying = () => v.classList.add('on'); a.append(v); eye.observe(v); return v; });
+  // lazy photos would pop in blank at the edge, so fetch them all as the row comes near
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); $$('img', row).forEach(i => i.loading = 'eager'); } }, { rootMargin: '600px' }).observe(row);
+  row.addEventListener('focusout', () => row.scrollLeft = 0);
+  row.classList.add('run'); b.hidden = false;
+  b.onclick = () => { off = !off; b.textContent = off ? 'Play' : 'Pause'; row.classList.toggle('off', off); films.forEach(sync); };
+}
 const views = $$('.regions-pic img');
 $$('[data-region]').forEach(a => ['pointerenter', 'focus'].forEach(t => a.addEventListener(t, () => { views.forEach((v, i) => v.classList.toggle('on', i == a.dataset.region)); $$('[data-region]').forEach(x => x.classList.toggle('on', x === a)); })));
 

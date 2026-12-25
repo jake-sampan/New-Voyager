@@ -81,7 +81,7 @@ const page = o => pages.push({ ...o, html: shell(o) });
 /* ---------- home ---------- */
 page({ path: '', over: true, cls: 'home', title: 'Voyager | Private yacht charters in Seattle and the Pacific Northwest', desc: 'Charter Voyager, a crewed Ocean Alexander 90R, from Seattle to the San Juan Islands, British Columbia, Desolation Sound and Southeast Alaska.',
   body: `<section class="hero"><video muted loop playsinline preload="none" poster="${base}video/hero.webp" data-src="${base}video/hero.mp4" data-src-s="${base}video/hero-720.mp4" aria-hidden="true"></video>
-<div class="wrap hero-in"><h1>Private yacht charters in the Pacific Northwest</h1><div class="hero-end"><p>Seattle, the San Juans, Victoria, Desolation Sound and Alaska, aboard one very comfortable yacht with a crew who know the way.</p><p class="acts"><a class="btn light" href="${u('plan')}" data-plan>Plan a charter</a><a href="${u('destinations')}">See where we go</a><button class="pause" type="button" hidden>Pause video</button></p></div></div></section>
+<div class="wrap hero-in"><div><p class="kicker"><span>Rated 4.9/5</span> 2026 LuxLife Award Winner</p><h1>Private yacht charters in the Pacific Northwest</h1></div><div class="hero-end"><p>Seattle, the San Juans, Victoria, Desolation Sound and Alaska, aboard one very comfortable yacht with a crew who know the way.</p><p class="acts"><a class="btn light" href="${u('plan')}" data-plan>Plan a charter</a><a href="${u('destinations')}">See where we go</a><button class="pause" type="button" hidden>Pause video</button></p></div></div></section>
 
 <section class="wrap welcome"><figure>${img('salon', { sizes: '(max-width:800px) 92vw, 58vw' })}${cap('salon')}</figure><div><h2>Your own yacht, and people to look after you</h2><p>Voyager is chartered to one group at a time. The captain, chef and crew plan the days around you, from what time breakfast appears to which cove you wake up in.</p><p>Bring up to twelve guests for a day or an evening. For longer trips, six can sleep aboard in three staterooms.</p><p><a href="${u('onboardexperience')}">Look around the yacht</a></p></div></section>
 
@@ -94,6 +94,8 @@ page({ path: '', over: true, cls: 'home', title: 'Voyager | Private yacht charte
 <section class="wrap season"><h2>Through the year</h2><ol>${C.calendar.map(e => `<li><a href="${story(e.id) ? u(story(e.id).path) : u('events') + '#' + e.id}"><span>${e.when}</span><b>${esc(e.title)}</b><span>${esc(e.where)}</span></a></li>`).join('')}</ol></section>
 
 <section class="crew-band"><figure>${img('crew', { sizes: '(max-width:900px) 100vw, 50vw' })}</figure><div><blockquote><p>The owners of the boat are incredible hosts, John the knowledgeable captain and Bethany the incredible chef. It was a perfect day for our family.</p><footer>John P, Newport Beach, California</footer></blockquote><p><a href="${u('about')}">Meet the people behind Voyager</a></p></div></section>
+
+<section class="insta"><div class="wrap insta-head"><h2>Follow along on Instagram</h2><p><a href="${C.instagram.url}" target="_blank" rel="noopener">@voyagersuperyacht</a> <button class="pause insta-pause" type="button" hidden>Pause</button></p></div><div class="insta-row"><ul>${C.instagram.posts.map(([n, p, clip]) => `<li><a href="${C.instagram.url}${p}"${clip ? ` data-clip="${base}video/${n}.mp4"` : ''} target="_blank" rel="noopener">${img(n, { sizes: '(max-width:980px) 168px, 20vw' })}</a></li>`).join('')}</ul></div></section>
 ${talk()}` });
 
 /* ---------- yacht ---------- */
