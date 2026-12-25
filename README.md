@@ -24,7 +24,6 @@ Every push to `main` builds, checks and publishes the preview at https://jake-sa
 - `public/site.css`, `public/site.js`: styles and behavior
 - `public/img`: photos, WebP only. `name.webp` is the large size and `name-s.webp` the small one
 - `tools/`: scripts that fetched the photos and made the coastline map
-- `docs/to-confirm.md`: facts to confirm and old addresses to redirect
 
 ## Before launch
 
